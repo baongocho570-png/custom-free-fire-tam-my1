@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cộng Đồng Custom Mỹ City</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(135deg,#080d20,#17133b,#080d20);
+}
+header{
+ text-align:center;padding:35px 15px;
+ background:linear-gradient(120deg,#17133b,#6624a5,#101c45);
+ border-bottom:3px solid #ffc400;
+}
+header h1{color:#ffd43b;font-size:30px;margin:5px}
+header p{color:#ddd}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+button{
+ cursor:pointer;border:0;border-radius:8px;padding:11px 17px;
+ background:#ffc400;color:#171327;font-weight:bold;
+}
+button:hover{filter:brightness(1.15)}
+.container{max-width:950px;margin:auto;padding:15px}
+.card{
+ background:#171c35;border:1px solid #45436b;
+ border-radius:14px;padding:20px;margin:18px 0;
+ box-shadow:0 5px 20px #0005;
+}
+h2{color:#ffd43b;margin-top:0}
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prize{
+ text-align:center;padding:20px 8px;border-radius:12px;
+ background:#29284c;border:1px solid #777;
+}
+.prize strong{display:block;font-size:25px;color:#ffd43b;margin:10px}
+input{
+ width:100%;padding:13px;margin:7px 0 14px;
+ border-radius:8px;border:1px solid #555;background:#0d1227;
+ color:white;font-size:15px;
+}
+label{color:#ddd;font-size:14px}
+.full{width:100%}
+.notice{color:#ffd43b;text-align:center;font-weight:bold}
+.status{padding:6px 10px;border-radius:6px;background:#544b20;color:#ffe16a}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:12px;border-bottom:1px solid #45436b;text-align:left}
+th{color:#ffd43b}
+.table-wrap{overflow-x:auto}
+#qrImage{max-width:230px;width:100%;display:block;margin:15px auto;border-radius:10px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#aaa}
+.small{font-size:13px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>🏆 CỘNG ĐỒNG CUSTOM MỸ CITY</h1>
+ <p>SÂN CHƠI FREE FIRE - GIAO LƯU - TRANH TÀI</p>
+ <p>🔥 ĐĂNG KÝ TEAM NGAY HÔM NAY 🔥</p>
+</header>
+
+<nav>
+ <button onclick="go('prize')">GIẢI THƯỞNG</button>
+ <button onclick="go('register')">ĐĂNG KÝ TEAM</button>
+ <button onclick="go('search')">TRA CỨU TEAM</button>
+ <button onclick="go('admin')">ADMIN</button>
+</nav>
+
+<div class="container">
+
+<section class="card">
+ <h2>⏰ THỜI GIAN THI ĐẤU</h2>
+ <p class="notice">13:00 - 15:00</p>
+ <p style="text-align:center">Giới hạn thời gian tổ chức theo khung giờ trên.</p>
+</section>
+
+<section class="card" id="prize">
+ <h2>🏆 CƠ CẤU GIẢI THƯỞNG</h2>
+ <p class="notice">LỆ PHÍ: 20.000Đ / TEAM</p>
+ <div class="prizes">
+  <div class="prize">🥇 TOP 1<strong>100K</strong>CS BẢNG</div>
+  <div class="prize">🥈 TOP 2<strong>50K</strong>CS BẢNG</div>
+  <div class="prize">🥉 TOP 3<strong>20K</strong>CS BẢNG</div>
+ </div>
+ <p class="small">Không giới hạn số lượng team đăng ký.</p>
+</section>
+
+<section class="card" id="register">
+ <h2>📝 ĐĂNG KÝ THAM GIA</h2>
+ <p>Điền chính xác thông tin bên dưới.</p>
+ <form id="regForm">
+  <label>Tên team</label>
+  <input id="team" required placeholder="Nhập tên team">
+  <label>ID Free Fire</label>
+  <input id="ffid" required placeholder="Nhập ID FF">
+  <label>Số điện thoại</label>
+  <input id="phone" required type="tel" placeholder="Nhập số điện thoại">
+  <button class="full" type="submit">GỬI ĐĂNG KÝ TEAM</button>
+ </form>
+ <p class="notice">Sau khi đăng ký, team sẽ ở trạng thái CHỜ PHÊ DUYỆT.</p>
+</section>
+
+<section class="card" id="payment">
+ <h2>💳 THANH TOÁN LỆ PHÍ</h2>
+ <p style="text-align:center">Lệ phí đăng ký: <b style="color:#ffd43b">20.000đ / team</b></p>
+ <img id="qrImage" class="hidden" alt="Mã QR thanh toán">
+ <p id="qrText" class="notice">Admin chưa cập nhật mã QR.</p>
+ <p class="small">Vui lòng kiểm tra thông tin thanh toán trước khi chuyển khoản.</p>
+</section>
+
+<section class="card" id="search">
+ <h2>🔎 TRA CỨU THÔNG TIN TEAM</h2>
+ <input id="searchInput" placeholder="Nhập tên team hoặc ID FF">
+ <button class="full" onclick="searchTeam()">TRA CỨU</button>
+ <div id="searchResult"></div>
+</section>
+
+<section class="card" id="admin">
+ <h2>🔐 ADMIN CONTROL</h2>
+ <div id="login">
+  <label>Mật khẩu admin</label>
+  <input id="password" type="password" placeholder="Nhập mật khẩu">
+  <button class="full" onclick="loginAdmin()">ĐĂNG NHẬP</button>
+  <p id="loginMsg"></p>
+ </div>
+
+ <div id="adminPanel" class="hidden">
+  <h2>QUẢN LÝ TEAM</h2>
+  <p id="total"></p>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr><th>Team</th><th>ID FF</th><th>SĐT</th><th>Trạng thái</th><th>Duyệt</th></tr>
+    </thead>
+    <tbody id="teamList"></tbody>
+   </table>
+  </div>
+
+  <h2>📷 CẬP NHẬT QR</h2>
+  <label>Chọn ảnh mã QR thanh toán</label>
+  <input type="file" id="qrUpload" accept="image/*">
+  <button onclick="uploadQR()">CẬP NHẬT QR</button>
+
+  <h2>🏆 CẬP NHẬT TOP 1 - TOP 2 - TOP 3</h2>
+  <div id="rankInputs"></div>
+  <button onclick="saveRanks()">LƯU BẢNG XẾP HẠNG</button>
+  <button onclick="logout()" style="background:#ed5757;margin-left:8px">ĐĂNG XUẤT</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🏅 BẢNG XẾP HẠNG</h2>
+ <div id="ranking"></div>
+</section>
+
+</div>
+
+<footer>
+ CỘNG ĐỒNG CUSTOM MỸ CITY © 2026
+ <p>CHÚC CÁC TEAM THI ĐẤU THÀNH CÔNG!</p>
+</footer>
+
+<script>
+const ADMIN_PASSWORD = "thocute123";
+
+let teams = JSON.parse(localStorage.getItem("mycityTeams") || "[]");
+let ranks = JSON.parse(localStorage.getItem("mycityRanks") || '["","",""]');
+let qr = localStorage.getItem("mycityQR") || "";
+
+function save(){
+ localStorage.setItem("mycityTeams",JSON.stringify(teams));
+}
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("regForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const team = document.getElementById("team").value.trim();
+ const ffid = document.getElementById("ffid").value.trim();
+ const phone = document.getElementById("phone").value.trim();
+
+ if(teams.some(t=>t.ffid===ffid)){
+  alert("ID FF này đã đăng ký!");
+  return;
+ }
+
+ teams.push({
+  team,ffid,phone,
+  status:"Chờ phê duyệt",
+  date:new Date().toLocaleString("vi-VN")
+ });
+ save();
+ alert("Đăng ký thành công! Vui lòng chờ admin phê duyệt.");
+ this.reset();
+});
+
+function searchTeam(){
+ const key=document.getElementById("searchInput").value.trim().toLowerCase();
+ const found=teams.filter(t=>
+  t.team.toLowerCase().includes(key) ||
+  t.ffid.toLowerCase().includes(key)
+ );
+ const result=document.getElementById("searchResult");
+
+ if(!key){result.innerHTML="<p>Vui lòng nhập tên team hoặc ID FF.</p>";return}
+ if(!found.length){result.innerHTML="<p>Không tìm thấy team.</p>";return}
+
+ result.innerHTML=found.map(t=>`
+ <div class="card">
+ <h3>${escapeHTML(t.team)}</h3>
+ <p>ID FF: ${escapeHTML(t.ffid)}</p>
+ <p>Số điện thoại: ${escapeHTML(t.phone)}</p>
+ <p>Trạng thái: <span class="status">${escapeHTML(t.status)}</span></p>
+ <p>Ngày đăng ký: ${escapeHTML(t.date)}</p>
+ </div>`).join("");
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function loginAdmin(){
+ if(document.getElementById("password").value===ADMIN_PASSWORD){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  renderAdmin();
+ }else{
+  document.getElementById("loginMsg").textContent="Sai mật khẩu!";
+ }
+}
+
+function renderAdmin(){
+ document.getElementById("total").textContent="Tổng số team: "+teams.length;
+ document.getElementById("teamList").innerHTML=teams.map((t,i)=>`
+ <tr>
+ <td>${escapeHTML(t.team)}</td>
+ <td>${escapeHTML(t.ffid)}</td>
+ <td>${escapeHTML(t.phone)}</td>
+ <td>${escapeHTML(t.status)}</td>
+ <td>
+ <button onclick="approve(${i})">Duyệt</button>
+ <button onclick="reject(${i})" style="background:#ed5757">Từ chối</button>
+ </td>
+ </tr>`).join("");
+
+ document.getElementById("rankInputs").innerHTML=
+ ["TOP 1","TOP 2","TOP 3"].map((name,i)=>`
+ <label>${name}</label>
+ <select id="rank${i}" style="width:100%;padding:12px;margin:8px 0 15px;background:#0d1227;color:white;border-radius:8px">
+ <option value="">Chưa chọn</option>
+ ${teams.filter(t=>t.status==="Đã phê duyệt").map(t=>
+ `<option value="${escapeHTML(t.team)}" ${ranks[i]===t.team?"selected":""}>${escapeHTML(t.team)}</option>`
+ ).join("")}
+ </select>`).join("");
+}
+
+function approve(i){
+ teams[i].status="Đã phê duyệt";
+ save();renderAdmin();
+}
+function reject(i){
+ teams[i].status="Từ chối";
+ save();renderAdmin();
+}
+function logout(){
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+
+function uploadQR(){
+ const file=document.getElementById("qrUpload").files[0];
+ if(!file){alert("Hãy chọn ảnh QR!");return}
+ if(file.size>1024*1024){
+  alert("Ảnh QR cần nhỏ hơn 1MB.");return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  qr=reader.result;
+  try{
+   localStorage.setItem("mycityQR",qr);
+   showQR();
+   alert("Đã cập nhật QR!");
+  }catch(e){alert("Ảnh quá lớn, hãy chọn ảnh nhỏ hơn.")}
+ };
+ reader.readAsDataURL(file);
+}
+
+function showQR(){
+ const img=document.getElementById("qrImage");
+ const msg=document.getElementById("qrText");
+ if(qr){
+  img.src=qr;img.classList.remove("hidden");msg.classList.add("hidden");
+ }else{
+  img.classList.add("hidden");msg.classList.remove("hidden");
+ }
+}
+
+function saveRanks(){
+ ranks=[0,1,2].map(i=>document.getElementById("rank"+i).value);
+ localStorage.setItem("mycityRanks",JSON.stringify(ranks));
+ showRanks();
+ alert("Đã lưu bảng xếp hạng!");
+}
+
+function showRanks(){
+ document.getElementById("ranking").innerHTML=
+ ranks.map((r,i)=>`
+ <p>${["🥇 TOP 1","🥈 TOP 2","🥉 TOP 3"][i]}: <b>${escapeHTML(r||"Chưa cập nhật")}</b></p>`
+ ).join("");
+}
+
+showQR();
+showRanks();
+</script>
+</body>
+</html>
